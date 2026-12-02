@@ -20,6 +20,6 @@ export const getOrderById = async (orderId) => {
 };
 
 export const getMyOrders = async () => {
-    const response = await axiosInstance.get("/api/orders");
-    return response.data;
+    const response = await axiosInstance.get("/api/orders?page=0&size=20");
+    return response.data?.content;
 };
