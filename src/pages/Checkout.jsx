@@ -69,7 +69,6 @@ function Checkout() {
   return (
     <div className="checkout-page">
       <h1>Checkout</h1>
-      <p className="checkout-subtitle"></p>
 
       {error && <p className="error-message">{error}</p>}
 

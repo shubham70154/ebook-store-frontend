@@ -48,7 +48,6 @@ function Login() {
     <div className="auth-container">
       <form className="auth-card" onSubmit={handleSubmit} noValidate>
         <h2>Login to your account</h2>
-        <p></p>
 
         {error && <div className="error-message">{error}</div>}
 
