@@ -26,7 +26,7 @@ function Books() {
     }
   };
 
-  const handleSearch = async (event) => {
+  const handleBookSearch = async (event) => {
     event.preventDefault();
 
     try {
@@ -54,7 +54,7 @@ function Books() {
           <h1>Explore Books</h1>
         </div>
 
-        <form className="search-form" onSubmit={handleSearch}>
+        <form className="search-form" onSubmit={handleBookSearch}>
           <input
             type="text"
             placeholder="Search by title, author or category..."

@@ -13,7 +13,7 @@ function Login() {
   const { login, loading } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = async (event) => {
+  const handleLoginSubmit = async (event) => {
     event.preventDefault();
     setError("");
 
@@ -46,7 +46,7 @@ function Login() {
 
   return (
     <div className="auth-container">
-      <form className="auth-card" onSubmit={handleSubmit} noValidate>
+      <form className="auth-card" onSubmit={handleLoginSubmit} noValidate>
         <h2>Login to your account</h2>
 
         {error && <div className="error-message">{error}</div>}

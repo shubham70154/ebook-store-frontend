@@ -18,7 +18,7 @@ function Register() {
 
   const navigate = useNavigate();
 
-  const handleChange = (event) => {
+  const handleRegistrationFieldChange = (event) => {
     const { name, value } = event.target;
 
     setFormData({
@@ -28,7 +28,7 @@ function Register() {
     setFieldErrors((current) => ({ ...current, [name]: "" }));
   };
 
-  const handleSubmit = async (event) => {
+  const handleRegistrationSubmit = async (event) => {
     event.preventDefault();
 
     setError("");
@@ -76,7 +76,7 @@ function Register() {
 
   return (
     <div className="auth-container">
-      <form className="auth-card" onSubmit={handleSubmit} noValidate>
+      <form className="auth-card" onSubmit={handleRegistrationSubmit} noValidate>
         <h2>Create Account</h2>
 
         {error && <div className="error-message">{error}</div>}
@@ -90,7 +90,7 @@ function Register() {
           type="text"
           name="username"
           value={formData.username}
-          onChange={handleChange}
+          onChange={handleRegistrationFieldChange}
           placeholder="Enter username"
           required
           aria-invalid={!!fieldErrors.username}
@@ -109,7 +109,7 @@ function Register() {
           type="email"
           name="email"
           value={formData.email}
-          onChange={handleChange}
+          onChange={handleRegistrationFieldChange}
           placeholder="Enter email"
           required
           aria-invalid={!!fieldErrors.email}
@@ -128,7 +128,7 @@ function Register() {
           type="password"
           name="password"
           value={formData.password}
-          onChange={handleChange}
+          onChange={handleRegistrationFieldChange}
           placeholder="Enter password"
           minLength="8"
           required
