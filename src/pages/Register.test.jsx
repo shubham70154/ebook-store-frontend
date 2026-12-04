@@ -82,4 +82,65 @@ describe("Registration page", () => {
     expect(password).toBeRequired();
     expect(password).toHaveAttribute("minlength", "8");
   });
+
+  it("shows required field errors without submitting", () => {
+    renderRegister();
+
+    fireEvent.click(screen.getByRole("button", { name: "Register" }));
+
+    expect(screen.getByText("Enter a username.")).toBeInTheDocument();
+    expect(screen.getByText("Enter an email address.")).toBeInTheDocument();
+    expect(screen.getByText("Enter a password.")).toBeInTheDocument();
+    expect(registerUser).not.toHaveBeenCalled();
+  });
+
+  it("rejects whitespace-only usernames, invalid emails and short passwords", () => {
+    renderRegister();
+
+    fireEvent.change(screen.getByLabelText("Username"), {
+      target: { value: "   " },
+    });
+    fireEvent.change(screen.getByLabelText("Email"), {
+      target: { value: "invalid-email" },
+    });
+    fireEvent.change(screen.getByLabelText("Password"), {
+      target: { value: "1234567" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Register" }));
+
+    expect(screen.getByText("Enter a username.")).toBeInTheDocument();
+    expect(screen.getByText("Enter a valid email address.")).toBeInTheDocument();
+    expect(screen.getByText("Password must be at least 8 characters.")).toBeInTheDocument();
+    expect(screen.getByLabelText("Email")).toHaveAttribute("aria-invalid", "true");
+    expect(registerUser).not.toHaveBeenCalled();
+
+    fireEvent.change(screen.getByLabelText("Email"), {
+      target: { value: "reader@example.com" },
+    });
+    expect(screen.queryByText("Enter a valid email address.")).not.toBeInTheDocument();
+    expect(screen.getByText("Enter a username.")).toBeInTheDocument();
+  });
+
+  it("accepts a password of exactly eight characters", async () => {
+    registerUser.mockResolvedValue({});
+    renderRegister();
+
+    fireEvent.change(screen.getByLabelText("Username"), {
+      target: { value: "reader" },
+    });
+    fireEvent.change(screen.getByLabelText("Email"), {
+      target: { value: "reader@example.com" },
+    });
+    fireEvent.change(screen.getByLabelText("Password"), {
+      target: { value: "12345678" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Register" }));
+
+    expect(registerUser).toHaveBeenCalledWith({
+      username: "reader",
+      email: "reader@example.com",
+      password: "12345678",
+    });
+    expect(await screen.findByText("Registration successful! Please login.")).toBeInTheDocument();
+  });
 });

@@ -63,4 +63,40 @@ describe("Login page", () => {
       await screen.findByText("Invalid username or password"),
     ).toBeInTheDocument();
   });
+
+  it("shows field errors and does not submit empty or whitespace-only values", () => {
+    renderLogin();
+
+    fireEvent.change(screen.getByLabelText("Username"), {
+      target: { value: "   " },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Login" }));
+
+    expect(screen.getByText("Enter a username.")).toBeInTheDocument();
+    expect(screen.getByText("Enter a password.")).toBeInTheDocument();
+    expect(screen.getByLabelText("Username")).toHaveAttribute("aria-invalid", "true");
+    expect(login).not.toHaveBeenCalled();
+
+    fireEvent.change(screen.getByLabelText("Username"), {
+      target: { value: "reader" },
+    });
+    expect(screen.queryByText("Enter a username.")).not.toBeInTheDocument();
+    expect(screen.getByText("Enter a password.")).toBeInTheDocument();
+  });
+
+  it("does not apply registration password length rules or trim login credentials", async () => {
+    login.mockResolvedValue({ roles: ["CUSTOMER"] });
+    renderLogin();
+
+    fireEvent.change(screen.getByLabelText("Username"), {
+      target: { value: " reader " },
+    });
+    fireEvent.change(screen.getByLabelText("Password"), {
+      target: { value: "short" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Login" }));
+
+    expect(login).toHaveBeenCalledWith(" reader ", "short");
+    expect(await screen.findByText("Books page")).toBeInTheDocument();
+  });
 });
