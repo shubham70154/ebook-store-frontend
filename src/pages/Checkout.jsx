@@ -16,22 +16,22 @@ function Checkout() {
   const idempotencyKey = useRef(null);
 
   useEffect(() => {
+    const loadCart = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const data = await getCart();
+        setCart(data);
+      } catch (error) {
+        setError(getApiErrorMessage(error, "Unable to load your cart."));
+      } finally {
+        setLoading(false);
+      }
+    };
+
     loadCart();
   }, []);
-
-  const loadCart = async () => {
-    try {
-      setLoading(true);
-      setError("");
-
-      const data = await getCart();
-      setCart(data);
-    } catch (error) {
-      setError(getApiErrorMessage(error, "Unable to load your cart."));
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handlePlaceOrder = async () => {
     try {

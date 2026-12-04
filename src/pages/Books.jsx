@@ -8,23 +8,31 @@ function Books() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    loadBooks();
-  }, []);
-
   const loadBooks = async () => {
     try {
-      setLoading(true);
-      setError("");
-
       const data = await getAllBooks();
       setBooks(data);
-    } catch (error) {
+    } catch {
       setError("Unable to load books. Please try again.");
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const loadInitialBooks = async () => {
+      try {
+        const data = await getAllBooks();
+        setBooks(data);
+      } catch {
+        setError("Unable to load books. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadInitialBooks();
+  }, []);
 
   const handleBookSearch = async (event) => {
     event.preventDefault();
@@ -40,7 +48,7 @@ function Books() {
 
       const data = await searchBooks(keyword.trim());
       setBooks(data);
-    } catch (error) {
+    } catch {
       setError("Unable to search books. Please try again.");
     } finally {
       setLoading(false);

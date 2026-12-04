@@ -15,15 +15,8 @@ function Cart() {
   const [error, setError] = useState("");
   const [updatingItemId, setUpdatingItemId] = useState(null);
 
-  useEffect(() => {
-    loadCart();
-  }, []);
-
   const loadCart = async () => {
     try {
-      setLoading(true);
-      setError("");
-
       const data = await getCart();
       setCart(data);
     } catch (error) {
@@ -32,6 +25,21 @@ function Cart() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const loadInitialCart = async () => {
+      try {
+        const data = await getCart();
+        setCart(data);
+      } catch (error) {
+        setError(getApiErrorMessage(error, "Unable to load your cart."));
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadInitialCart();
+  }, []);
 
   const handleQuantityChange = async (item, newQuantity) => {
     if (newQuantity < 1) {
@@ -61,6 +69,7 @@ function Cart() {
       await removeCartItem(itemId);
 
       // Refresh the cart after removing the item.
+      setLoading(true);
       await loadCart();
     } catch (error) {
       setError(getApiErrorMessage(error, "Unable to remove item."));
@@ -72,6 +81,7 @@ function Cart() {
       setError("");
 
       await clearCart();
+      setLoading(true);
       await loadCart();
     } catch (error) {
       setError(getApiErrorMessage(error, "Unable to clear your cart."));

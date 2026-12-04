@@ -9,22 +9,22 @@ function OrderHistory() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    const loadOrders = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const data = await getMyOrders();
+        setOrders(data);
+      } catch (error) {
+        setError(getApiErrorMessage(error, "Unable to load your orders."));
+      } finally {
+        setLoading(false);
+      }
+    };
+
     loadOrders();
   }, []);
-
-  const loadOrders = async () => {
-    try {
-      setLoading(true);
-      setError("");
-
-      const data = await getMyOrders();
-      setOrders(data);
-    } catch (error) {
-      setError(getApiErrorMessage(error, "Unable to load your orders."));
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const formatDate = (date) => {
     if (!date) return "-";

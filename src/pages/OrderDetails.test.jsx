@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { Link, MemoryRouter, Route, Routes } from "react-router-dom";
 
 import { getOrderById } from "../api/orderApi";
 import OrderDetails from "./OrderDetails";
@@ -28,5 +28,30 @@ describe("Order details errors", () => {
       "href",
       "/orders",
     );
+  });
+
+  it("loads the new order when the route order ID changes", async () => {
+    getOrderById.mockReset();
+    getOrderById.mockImplementation(async (id) => ({
+      id,
+      status: "PAID",
+      totalAmount: 10,
+      items: [],
+    }));
+
+    render(
+      <MemoryRouter initialEntries={["/orders/123"]}>
+        <Link to="/orders/456">Other order</Link>
+        <Routes>
+          <Route path="/orders/:orderId" element={<OrderDetails />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByText("Order #123")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("link", { name: "Other order" }));
+    expect(await screen.findByText("Order #456")).toBeInTheDocument();
+    expect(getOrderById).toHaveBeenCalledWith("123");
+    expect(getOrderById).toHaveBeenCalledWith("456");
   });
 });

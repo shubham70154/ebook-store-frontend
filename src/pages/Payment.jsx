@@ -18,24 +18,22 @@ function Payment() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    const loadOrder = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const data = await getOrderById(orderId);
+        setOrder(data);
+      } catch (error) {
+        setError(getApiErrorMessage(error, "Unable to load order details."));
+      } finally {
+        setLoading(false);
+      }
+    };
+
     loadOrder();
   }, [orderId]);
-
-  const loadOrder = async () => {
-    try {
-      setLoading(true);
-      setError("");
-
-      const data = await getOrderById(orderId);
-      setOrder(data);
-    } catch (error) {
-      setError(
-        getApiErrorMessage(error, "Unable to load order details."),
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handlePayment = async () => {
     try {
