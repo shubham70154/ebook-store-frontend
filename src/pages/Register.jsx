@@ -1,133 +1,112 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { registerUser } from "../api/authApi";
 
 function Register() {
+  const [formData, setFormData] = useState({
+    username: "",
+    email: "",
+    password: "",
+  });
 
-    const [formData, setFormData] = useState({
-        username: "",
-        email: "",
-        password: ""
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+
+    setFormData({
+      ...formData,
+      [name]: value,
     });
+  };
 
-    const [error, setError] = useState("");
-    const [success, setSuccess] = useState("");
-    const [loading, setLoading] = useState(false);
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-    const navigate = useNavigate();
+    setError("");
+    setSuccess("");
 
-    const handleChange = (event) => {
+    try {
+      setLoading(true);
 
-        const { name, value } = event.target;
+      await registerUser(formData);
 
-        setFormData({
-            ...formData,
-            [name]: value
-        });
-    };
+      setSuccess("Registration successful! Please login.");
 
-    const handleSubmit = async (event) => {
+      setTimeout(() => {
+        navigate("/login");
+      }, 1200);
+    } catch (error) {
+      const responseData = error.response?.data;
 
-        event.preventDefault();
+      setError(
+        responseData?.message ||
+          responseData?.username ||
+          responseData?.email ||
+          "Registration failed. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
-        setError("");
-        setSuccess("");
+  return (
+    <div className="auth-container">
+      <form className="auth-card" onSubmit={handleSubmit}>
+        <h2>Create Account</h2>
 
-        try {
-            setLoading(true);
+        {error && <div className="error-message">{error}</div>}
 
-            await registerUser(formData);
+        {success && <div className="success-message">{success}</div>}
 
-            setSuccess("Registration successful! Please login.");
+        <label>Username</label>
 
-            setTimeout(() => {
-                navigate("/login");
-            }, 1200);
+        <input
+          type="text"
+          name="username"
+          value={formData.username}
+          onChange={handleChange}
+          placeholder="Enter username"
+          required
+        />
 
-        } catch (error) {
+        <label>Email</label>
 
-            const responseData = error.response?.data;
+        <input
+          type="email"
+          name="email"
+          value={formData.email}
+          onChange={handleChange}
+          placeholder="Enter email"
+          required
+        />
 
-            setError(
-                responseData?.message ||
-                responseData?.username ||
-                responseData?.email ||
-                "Registration failed. Please try again."
-            );
+        <label>Password</label>
 
-        } finally {
-            setLoading(false);
-        }
-    };
+        <input
+          type="password"
+          name="password"
+          value={formData.password}
+          onChange={handleChange}
+          placeholder="Enter password"
+          minLength="8"
+          required
+        />
 
-    return (
-        <div className="auth-container">
+        <button type="submit" disabled={loading}>
+          {loading ? "Registering..." : "Register"}
+        </button>
 
-            <form className="auth-card" onSubmit={handleSubmit}>
-
-                <h2>Create Account</h2>                
-
-                {error && (
-                    <div className="error-message">
-                        {error}
-                    </div>
-                )}
-
-                {success && (
-                    <div className="success-message">
-                        {success}
-                    </div>
-                )}
-
-                <label>Username</label>
-
-                <input
-                    type="text"
-                    name="username"
-                    value={formData.username}
-                    onChange={handleChange}
-                    placeholder="Enter username"
-                    required
-                />
-
-                <label>Email</label>
-
-                <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Enter email"
-                    required
-                />
-
-                <label>Password</label>
-
-                <input
-                    type="password"
-                    name="password"
-                    value={formData.password}
-                    onChange={handleChange}
-                    placeholder="Enter password"
-                    minLength="8"
-                    required
-                />
-
-                <button type="submit" disabled={loading}>
-                    {loading ? "Registering..." : "Register"}
-                </button>
-
-                <div className="auth-footer">
-                    Already have an account?
-                    {" "}
-                    <Link to="/login">Login here</Link>
-                </div>
-
-            </form>
-
+        <div className="auth-footer">
+          Already have an account? <Link to="/login">Login here</Link>
         </div>
-    );
+      </form>
+    </div>
+  );
 }
 
 export default Register;

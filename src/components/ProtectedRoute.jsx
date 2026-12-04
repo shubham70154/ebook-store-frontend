@@ -2,24 +2,24 @@ import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 function ProtectedRoute({ children, allowedRoles }) {
-    const { user, loading, isAuthenticated } = useAuth();
+  const { user, loading, isAuthenticated } = useAuth();
 
-    if (loading) {
-        return <p className="status-message">Checking login...</p>;
-    }
+  if (loading) {
+    return <p className="status-message">Checking login...</p>;
+  }
 
-    if (!isAuthenticated) {
-        return <Navigate to="/login" replace />;
-    }
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
 
-    if (
-        allowedRoles &&
-        !allowedRoles.some(role => user?.roles?.includes(role))
-    ) {
-        return <Navigate to="/" replace />;
-    }
+  if (
+    allowedRoles &&
+    !allowedRoles.some((role) => user?.roles?.includes(role))
+  ) {
+    return <Navigate to="/" replace />;
+  }
 
-    return children;
+  return children;
 }
 
 export default ProtectedRoute;

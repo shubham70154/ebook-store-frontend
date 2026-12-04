@@ -15,7 +15,6 @@ import ProtectedRoute from "./components/ProtectedRoute";
 
 import "./App.css";
 
-
 function Navbar() {
   const { user, logout, isAuthenticated } = useAuth();
   const navigate = useNavigate();
@@ -31,7 +30,7 @@ function Navbar() {
         E-Book Store
       </Link>
 
-      <nav>        
+      <nav>
         <Link to="/">Books</Link>
 
         {isAuthenticated ? (
@@ -69,7 +68,7 @@ function App() {
     <div className="app">
       <Navbar />
 
-      <Routes>        
+      <Routes>
         <Route path="/" element={<Books />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
