@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { getOrderById } from "../api/orderApi";
 import { processPayment } from "../api/paymentApi";
 import { getApiErrorMessage } from "../utils/apiErrors";
+import { ErrorMessage, LoadingMessage } from "../components/StatusMessage";
 
 function Payment() {
   const { orderId } = useParams();
@@ -58,13 +59,13 @@ function Payment() {
   };
 
   if (loading) {
-    return <p className="status-message">Loading payment details...</p>;
+    return <LoadingMessage>Loading payment details...</LoadingMessage>;
   }
 
   if (error && !order) {
     return (
       <div className="payment-page">
-        <p className="error-message">{error}</p>
+        <ErrorMessage>{error}</ErrorMessage>
         <Link to="/books">Back to Books</Link>
       </div>
     );
@@ -101,7 +102,7 @@ function Payment() {
           </div>
         </div>
 
-        {error && <p className="error-message">{error}</p>}
+        <ErrorMessage>{error}</ErrorMessage>
 
         {paymentSucceeded ? (
           <div className="payment-result payment-success">

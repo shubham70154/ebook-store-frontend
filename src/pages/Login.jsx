@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { validatePassword, validateUsername } from "../utils/authValidation";
 import { getApiErrorMessage } from "../utils/apiErrors";
+import { ErrorMessage } from "../components/StatusMessage";
 
 function Login() {
   const [username, setUsername] = useState("");
@@ -49,7 +50,7 @@ function Login() {
       <form className="auth-card" onSubmit={handleLoginSubmit} noValidate>
         <h2>Login to your account</h2>
 
-        {error && <div className="error-message">{error}</div>}
+        <ErrorMessage as="div">{error}</ErrorMessage>
 
         <label htmlFor="login-username">Username</label>
 
@@ -66,11 +67,9 @@ function Login() {
           aria-invalid={!!fieldErrors.username}
           aria-describedby={fieldErrors.username ? "login-username-error" : undefined}
         />
-        {fieldErrors.username && (
-          <div id="login-username-error" className="error-message" role="alert">
-            {fieldErrors.username}
-          </div>
-        )}
+        <ErrorMessage as="div" id="login-username-error" role="alert">
+          {fieldErrors.username}
+        </ErrorMessage>
 
         <label htmlFor="login-password">Password</label>
 
@@ -87,11 +86,9 @@ function Login() {
           aria-invalid={!!fieldErrors.password}
           aria-describedby={fieldErrors.password ? "login-password-error" : undefined}
         />
-        {fieldErrors.password && (
-          <div id="login-password-error" className="error-message" role="alert">
-            {fieldErrors.password}
-          </div>
-        )}
+        <ErrorMessage as="div" id="login-password-error" role="alert">
+          {fieldErrors.password}
+        </ErrorMessage>
 
         <button type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Login"}

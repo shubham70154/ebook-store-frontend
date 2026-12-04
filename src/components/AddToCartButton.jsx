@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { addCartItem } from "../api/cartApi";
 import { getApiErrorMessage } from "../utils/apiErrors";
+import { ErrorMessage } from "./StatusMessage";
 
 function AddToCartButton({ book }) {
   const { isAuthenticated } = useAuth();
@@ -49,7 +50,7 @@ function AddToCartButton({ book }) {
 
       {message && <p className="success-message">{message}</p>}
 
-      {error && <p className="error-message">{error}</p>}
+      <ErrorMessage>{error}</ErrorMessage>
     </div>
   );
 }

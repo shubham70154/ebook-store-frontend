@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getAllBooks, searchBooks } from "../api/bookApi";
 import BookCard from "../components/BookCard";
+import { ErrorMessage, LoadingMessage } from "../components/StatusMessage";
 
 function Books() {
   const [books, setBooks] = useState([]);
@@ -74,9 +75,9 @@ function Books() {
         </form>
       </div>
 
-      {loading && <p className="status-message">Loading books...</p>}
+      {loading && <LoadingMessage>Loading books...</LoadingMessage>}
 
-      {error && <p className="error-message">{error}</p>}
+      <ErrorMessage>{error}</ErrorMessage>
 
       {!loading && !error && books.length === 0 && (
         <p className="status-message">No books found.</p>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getOrderById } from "../api/orderApi";
 import { getApiErrorMessage } from "../utils/apiErrors";
+import { ErrorMessage, LoadingMessage } from "../components/StatusMessage";
 
 function OrderDetails() {
   const { orderId } = useParams();
@@ -35,13 +36,13 @@ function OrderDetails() {
   };
 
   if (loading) {
-    return <p className="status-message">Loading order details...</p>;
+    return <LoadingMessage>Loading order details...</LoadingMessage>;
   }
 
   if (error || !order) {
     return (
       <div className="order-details-page">
-        <p className="error-message">{error || "Order not found."}</p>
+        <ErrorMessage>{error || "Order not found."}</ErrorMessage>
 
         <Link to="/orders">Back to My Orders</Link>
       </div>

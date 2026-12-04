@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getBookById } from "../api/bookApi";
 import AddToCartButton from "../components/AddToCartButton";
+import { LoadingMessage } from "../components/StatusMessage";
 
 function BookDetails() {
   const { id } = useParams();
@@ -33,7 +34,7 @@ function BookDetails() {
   }, [id]);
 
   if (loading) {
-    return <p className="status-message">Loading book details...</p>;
+    return <LoadingMessage>Loading book details...</LoadingMessage>;
   }
 
   if (error) {

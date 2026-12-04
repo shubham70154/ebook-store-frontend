@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { registerUser } from "../api/authApi";
 import { validatePassword, validateUsername } from "../utils/authValidation";
 import { getApiErrorMessage } from "../utils/apiErrors";
+import { ErrorMessage } from "../components/StatusMessage";
 
 function Register() {
   const [formData, setFormData] = useState({
@@ -79,7 +80,7 @@ function Register() {
       <form className="auth-card" onSubmit={handleRegistrationSubmit} noValidate>
         <h2>Create Account</h2>
 
-        {error && <div className="error-message">{error}</div>}
+        <ErrorMessage as="div">{error}</ErrorMessage>
 
         {success && <div className="success-message">{success}</div>}
 
@@ -96,11 +97,9 @@ function Register() {
           aria-invalid={!!fieldErrors.username}
           aria-describedby={fieldErrors.username ? "register-username-error" : undefined}
         />
-        {fieldErrors.username && (
-          <div id="register-username-error" className="error-message" role="alert">
-            {fieldErrors.username}
-          </div>
-        )}
+        <ErrorMessage as="div" id="register-username-error" role="alert">
+          {fieldErrors.username}
+        </ErrorMessage>
 
         <label htmlFor="register-email">Email</label>
 
@@ -115,11 +114,9 @@ function Register() {
           aria-invalid={!!fieldErrors.email}
           aria-describedby={fieldErrors.email ? "register-email-error" : undefined}
         />
-        {fieldErrors.email && (
-          <div id="register-email-error" className="error-message" role="alert">
-            {fieldErrors.email}
-          </div>
-        )}
+        <ErrorMessage as="div" id="register-email-error" role="alert">
+          {fieldErrors.email}
+        </ErrorMessage>
 
         <label htmlFor="register-password">Password</label>
 
@@ -135,11 +132,9 @@ function Register() {
           aria-invalid={!!fieldErrors.password}
           aria-describedby={fieldErrors.password ? "register-password-error" : undefined}
         />
-        {fieldErrors.password && (
-          <div id="register-password-error" className="error-message" role="alert">
-            {fieldErrors.password}
-          </div>
-        )}
+        <ErrorMessage as="div" id="register-password-error" role="alert">
+          {fieldErrors.password}
+        </ErrorMessage>
 
         <button type="submit" disabled={loading}>
           {loading ? "Registering..." : "Register"}

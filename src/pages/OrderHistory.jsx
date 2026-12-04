@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getMyOrders } from "../api/orderApi";
 import { getApiErrorMessage } from "../utils/apiErrors";
+import { ErrorMessage, LoadingMessage } from "../components/StatusMessage";
 
 function OrderHistory() {
   const [orders, setOrders] = useState([]);
@@ -50,7 +51,7 @@ function OrderHistory() {
   };
 
   if (loading) {
-    return <p className="status-message">Loading your orders...</p>;
+    return <LoadingMessage>Loading your orders...</LoadingMessage>;
   }
 
   return (
@@ -61,7 +62,7 @@ function OrderHistory() {
         </div>
       </div>
 
-      {error && <p className="error-message">{error}</p>}
+      <ErrorMessage>{error}</ErrorMessage>
 
       {!error && orders.length === 0 && (
         <div className="empty-orders">

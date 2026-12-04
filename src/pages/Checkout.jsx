@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { getCart } from "../api/cartApi";
 import { createOrder } from "../api/orderApi";
 import { getApiErrorMessage } from "../utils/apiErrors";
+import { ErrorMessage, LoadingMessage } from "../components/StatusMessage";
 
 function Checkout() {
   const [cart, setCart] = useState(null);
@@ -56,11 +57,11 @@ function Checkout() {
   };
 
   if (loading) {
-    return <p className="status-message">Loading checkout...</p>;
+    return <LoadingMessage>Loading checkout...</LoadingMessage>;
   }
 
   if (error && !cart) {
-    return <p className="error-message">{error}</p>;
+    return <ErrorMessage>{error}</ErrorMessage>;
   }
 
   const items = cart?.items || [];
@@ -70,7 +71,7 @@ function Checkout() {
     <div className="checkout-page">
       <h1>Checkout</h1>
 
-      {error && <p className="error-message">{error}</p>}
+      <ErrorMessage>{error}</ErrorMessage>
 
       {items.length === 0 ? (
         <div className="empty-cart">

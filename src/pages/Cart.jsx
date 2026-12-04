@@ -8,6 +8,7 @@ import {
   clearCart,
 } from "../api/cartApi";
 import { getApiErrorMessage } from "../utils/apiErrors";
+import { ErrorMessage, LoadingMessage } from "../components/StatusMessage";
 
 function Cart() {
   const [cart, setCart] = useState(null);
@@ -89,11 +90,11 @@ function Cart() {
   };
 
   if (loading) {
-    return <p className="status-message">Loading your cart...</p>;
+    return <LoadingMessage>Loading your cart...</LoadingMessage>;
   }
 
   if (error && !cart) {
-    return <p className="error-message">{error}</p>;
+    return <ErrorMessage>{error}</ErrorMessage>;
   }
 
   const items = cart?.items || [];
@@ -102,7 +103,7 @@ function Cart() {
     <div className="cart-page">
       <h1>Shopping Cart</h1>
 
-      {error && <p className="error-message">{error}</p>}
+      <ErrorMessage>{error}</ErrorMessage>
 
       {items.length === 0 ? (
         <div className="empty-cart">
