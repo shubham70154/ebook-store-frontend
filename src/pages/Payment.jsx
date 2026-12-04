@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 
 import { getOrderById } from "../api/orderApi";
 import { processPayment } from "../api/paymentApi";
+import { getApiErrorMessage } from "../utils/apiErrors";
 
 function Payment() {
   const { orderId } = useParams();
@@ -29,7 +30,7 @@ function Payment() {
       setOrder(data);
     } catch (error) {
       setError(
-        error.response?.data?.message || "Unable to load order details.",
+        getApiErrorMessage(error, "Unable to load order details."),
       );
     } finally {
       setLoading(false);
@@ -51,8 +52,7 @@ function Payment() {
       }));
     } catch (error) {
       setError(
-        error.response?.data?.message ||
-          "Unable to process payment. Please try again.",
+        getApiErrorMessage(error, "Unable to process payment. Please try again."),
       );
     } finally {
       setProcessing(false);

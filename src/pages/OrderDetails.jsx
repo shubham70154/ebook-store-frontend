@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getOrderById } from "../api/orderApi";
+import { getApiErrorMessage } from "../utils/apiErrors";
 
 function OrderDetails() {
   const { orderId } = useParams();
@@ -22,7 +23,7 @@ function OrderDetails() {
       setOrder(data);
     } catch (error) {
       setError(
-        error.response?.data?.message || "Unable to load order details.",
+        getApiErrorMessage(error, "Unable to load order details."),
       );
     } finally {
       setLoading(false);

@@ -103,4 +103,16 @@ describe("Payment page", () => {
       "/books",
     );
   });
+
+  it("shows a fallback error when the payment request has no API message", async () => {
+    processPayment.mockRejectedValue(new Error("Network error"));
+
+    renderPayment();
+    fireEvent.click(await screen.findByRole("button", { name: "Pay Now ₹42.50" }));
+
+    expect(
+      await screen.findByText("Unable to process payment. Please try again."),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Pay Now ₹42.50" })).toBeEnabled();
+  });
 });

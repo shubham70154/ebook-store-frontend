@@ -71,6 +71,26 @@ describe("Registration page", () => {
     ).toBeInTheDocument();
   });
 
+  it("displays a field-specific API error when no general message is provided", async () => {
+    registerUser.mockRejectedValue({
+      response: { data: { username: "Username is taken" } },
+    });
+
+    renderRegister();
+    fireEvent.change(screen.getByLabelText("Username"), {
+      target: { value: "reader" },
+    });
+    fireEvent.change(screen.getByLabelText("Email"), {
+      target: { value: "reader@example.com" },
+    });
+    fireEvent.change(screen.getByLabelText("Password"), {
+      target: { value: "secure-password" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Register" }));
+
+    expect(await screen.findByText("Username is taken")).toBeInTheDocument();
+  });
+
   it("requires a valid email and a password of at least eight characters", () => {
     renderRegister();
 

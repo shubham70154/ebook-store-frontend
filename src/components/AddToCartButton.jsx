@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { addCartItem } from "../api/cartApi";
+import { getApiErrorMessage } from "../utils/apiErrors";
 
 function AddToCartButton({ book }) {
   const { isAuthenticated } = useAuth();
@@ -27,8 +28,7 @@ function AddToCartButton({ book }) {
       setMessage("Book added to cart!");
     } catch (error) {
       setError(
-        error.response?.data?.message ||
-          "Unable to add this book to your cart.",
+        getApiErrorMessage(error, "Unable to add this book to your cart."),
       );
     } finally {
       setLoading(false);

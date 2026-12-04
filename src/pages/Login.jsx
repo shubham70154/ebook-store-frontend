@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { validatePassword, validateUsername } from "../utils/authValidation";
+import { getApiErrorMessage } from "../utils/apiErrors";
 
 function Login() {
   const [username, setUsername] = useState("");
@@ -33,11 +34,11 @@ function Login() {
         navigate("/books");
       }
     } catch (error) {
-      if (error.response?.status === 401) {
+      if (error?.response?.status === 401) {
         setError("Invalid username or password");
       } else {
         setError(
-          error.response?.data?.message || "Unable to login. Please try again.",
+          getApiErrorMessage(error, "Unable to login. Please try again."),
         );
       }
     }

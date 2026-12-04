@@ -7,6 +7,7 @@ import {
   removeCartItem,
   clearCart,
 } from "../api/cartApi";
+import { getApiErrorMessage } from "../utils/apiErrors";
 
 function Cart() {
   const [cart, setCart] = useState(null);
@@ -26,7 +27,7 @@ function Cart() {
       const data = await getCart();
       setCart(data);
     } catch (error) {
-      setError(error.response?.data?.message || "Unable to load your cart.");
+      setError(getApiErrorMessage(error, "Unable to load your cart."));
     } finally {
       setLoading(false);
     }
@@ -46,7 +47,7 @@ function Cart() {
       setCart(updatedCart);
     } catch (error) {
       setError(
-        error.response?.data?.message || "Unable to update item quantity.",
+        getApiErrorMessage(error, "Unable to update item quantity."),
       );
     } finally {
       setUpdatingItemId(null);
@@ -62,7 +63,7 @@ function Cart() {
       // Refresh the cart after removing the item.
       await loadCart();
     } catch (error) {
-      setError(error.response?.data?.message || "Unable to remove item.");
+      setError(getApiErrorMessage(error, "Unable to remove item."));
     }
   };
 
@@ -73,7 +74,7 @@ function Cart() {
       await clearCart();
       await loadCart();
     } catch (error) {
-      setError(error.response?.data?.message || "Unable to clear your cart.");
+      setError(getApiErrorMessage(error, "Unable to clear your cart."));
     }
   };
 

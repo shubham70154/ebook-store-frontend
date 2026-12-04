@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { getCart } from "../api/cartApi";
 import { createOrder } from "../api/orderApi";
+import { getApiErrorMessage } from "../utils/apiErrors";
 
 function Checkout() {
   const [cart, setCart] = useState(null);
@@ -26,7 +27,7 @@ function Checkout() {
       const data = await getCart();
       setCart(data);
     } catch (error) {
-      setError(error.response?.data?.message || "Unable to load your cart.");
+      setError(getApiErrorMessage(error, "Unable to load your cart."));
     } finally {
       setLoading(false);
     }
@@ -47,8 +48,7 @@ function Checkout() {
       navigate(`/payment/${order.id}`);
     } catch (error) {
       setError(
-        error.response?.data?.message ||
-          "Unable to create your order. Please try again.",
+        getApiErrorMessage(error, "Unable to create your order. Please try again."),
       );
     } finally {
       setPlacingOrder(false);

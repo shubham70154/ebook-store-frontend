@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getMyOrders } from "../api/orderApi";
+import { getApiErrorMessage } from "../utils/apiErrors";
 
 function OrderHistory() {
   const [orders, setOrders] = useState([]);
@@ -19,7 +20,7 @@ function OrderHistory() {
       const data = await getMyOrders();
       setOrders(data);
     } catch (error) {
-      setError(error.response?.data?.message || "Unable to load your orders.");
+      setError(getApiErrorMessage(error, "Unable to load your orders."));
     } finally {
       setLoading(false);
     }
