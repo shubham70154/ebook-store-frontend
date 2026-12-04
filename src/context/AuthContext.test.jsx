@@ -2,11 +2,11 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useState } from "react";
 
-import { getCurrentUser } from "../api/authApi";
+import { authenticateUser } from "../api/authApi";
 import { AuthProvider, useAuth } from "./AuthContext";
 
 vi.mock("../api/authApi", () => ({
-  getCurrentUser: vi.fn(),
+  authenticateUser: vi.fn(),
 }));
 
 const reader = { username: "reader", roles: ["CUSTOMER"] };
@@ -54,24 +54,24 @@ describe("AuthContext", () => {
 
     expect(await screen.findByText("Loading: false")).toBeInTheDocument();
     expect(screen.getByText("Authenticated: false")).toBeInTheDocument();
-    expect(getCurrentUser).not.toHaveBeenCalled();
+    expect(authenticateUser).not.toHaveBeenCalled();
   });
 
   it("restores the user when a saved session is valid", async () => {
     sessionStorage.setItem("authHeader", "Basic saved-session");
-    getCurrentUser.mockResolvedValue(reader);
+    authenticateUser.mockResolvedValue(reader);
 
     renderAuthContext();
 
     expect(await screen.findByText("User: reader")).toBeInTheDocument();
     expect(screen.getByText("Authenticated: true")).toBeInTheDocument();
     expect(screen.getByText("Loading: false")).toBeInTheDocument();
-    expect(getCurrentUser).toHaveBeenCalledOnce();
+    expect(authenticateUser).toHaveBeenCalledOnce();
   });
 
   it("clears an invalid saved session", async () => {
     sessionStorage.setItem("authHeader", "Basic expired-session");
-    getCurrentUser.mockRejectedValue(new Error("Session expired"));
+    authenticateUser.mockRejectedValue(new Error("Session expired"));
 
     renderAuthContext();
 
@@ -82,7 +82,7 @@ describe("AuthContext", () => {
   });
 
   it("stores credentials and updates the context after successful login", async () => {
-    getCurrentUser.mockResolvedValue(reader);
+    authenticateUser.mockResolvedValue(reader);
 
     renderAuthContext();
     fireEvent.click(screen.getByRole("button", { name: "Log in" }));
@@ -97,7 +97,7 @@ describe("AuthContext", () => {
   });
 
   it("clears the session and propagates an error when login fails", async () => {
-    getCurrentUser.mockRejectedValue(new Error("Login failed"));
+    authenticateUser.mockRejectedValue(new Error("Login failed"));
     sessionStorage.setItem("authHeader", "Basic previous-session");
 
     renderAuthContext();
@@ -111,7 +111,7 @@ describe("AuthContext", () => {
 
   it("clears the user and session on logout", async () => {
     sessionStorage.setItem("authHeader", "Basic saved-session");
-    getCurrentUser.mockResolvedValue(reader);
+    authenticateUser.mockResolvedValue(reader);
 
     renderAuthContext();
     await screen.findByText("User: reader");

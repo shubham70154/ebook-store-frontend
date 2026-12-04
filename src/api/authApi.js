@@ -7,8 +7,8 @@ export const registerUser = async (userData) => {
   return response.data;
 };
 
-// Get currently authenticated user using POST
-export const getCurrentUser = async () => {
+// Authenticate using the credentials attached by the request interceptor.
+export const authenticateUser = async () => {
   const response = await axiosInstance.post("/api/auth/login");
 
   return response.data;

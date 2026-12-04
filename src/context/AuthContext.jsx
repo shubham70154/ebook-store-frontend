@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
-import { getCurrentUser } from "../api/authApi";
+import { authenticateUser } from "../api/authApi";
 
 const AuthContext = createContext();
 
@@ -19,7 +19,7 @@ export function AuthProvider({ children }) {
       }
 
       try {
-        const currentUser = await getCurrentUser();
+        const currentUser = await authenticateUser();
         setUser(currentUser);
       } catch (error) {
         sessionStorage.removeItem("authHeader");
@@ -42,7 +42,7 @@ export function AuthProvider({ children }) {
     try {
       setLoading(true);
 
-      const currentUser = await getCurrentUser();
+      const currentUser = await authenticateUser();
 
       setUser(currentUser);
 
