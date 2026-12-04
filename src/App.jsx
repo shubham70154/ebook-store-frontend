@@ -1,6 +1,4 @@
-import { Routes, Route, Navigate, Link, useNavigate } from "react-router-dom";
-
-import { useAuth } from "./context/AuthContext";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -12,56 +10,9 @@ import Payment from "./pages/Payment";
 import OrderHistory from "./pages/OrderHistory";
 import OrderDetails from "./pages/OrderDetails";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Navbar from "./components/Navbar";
 
 import "./App.css";
-
-function Navbar() {
-  const { user, logout, isAuthenticated } = useAuth();
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    logout();
-    navigate("/");
-  };
-
-  return (
-    <header className="navbar">
-      <Link to="/" className="navbar-brand">
-        E-Book Store
-      </Link>
-
-      <nav>
-        <Link to="/">Books</Link>
-
-        {isAuthenticated ? (
-          <>
-            {user?.roles?.includes("CUSTOMER") && (
-              <>
-                <Link to="/cart">Cart</Link>
-                <Link to="/orders">My Orders</Link>
-              </>
-            )}
-
-            {user?.roles?.includes("ADMIN") && (
-              <Link to="/admin/books">Manage Books</Link>
-            )}
-
-            <span className="navbar-username">{user?.username}</span>
-
-            <button className="logout-button" onClick={handleLogout}>
-              Logout
-            </button>
-          </>
-        ) : (
-          <>
-            <Link to="/login">Login</Link>
-            <Link to="/register">Register</Link>
-          </>
-        )}
-      </nav>
-    </header>
-  );
-}
 
 function App() {
   return (
