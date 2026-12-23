@@ -1,4 +1,21 @@
+import { Routes, Route, Navigate, Link } from "react-router-dom";
+
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Books from "./pages/Books";
+import BookDetails from "./pages/BookDetails";
+
 import "./App.css";
+
+function Home() {
+  return (
+    <div className="home-container">      
+      <Link to="/books">
+        <button>Explore Books</button>
+      </Link>
+    </div>
+  );
+}
 
 function App() {
   return (
@@ -7,15 +24,21 @@ function App() {
         <h2>E-Book Store</h2>
 
         <nav>
-          <a href="/">Home</a>
-          <a href="/login">Login</a>
-          <a href="/register">Register</a>
+          <Link to="/">Home</Link>
+          <Link to="/books">Books</Link>
+          <Link to="/login">Login</Link>
+          <Link to="/register">Register</Link>
         </nav>
       </header>
 
-      <main className="home-container">
-        <button>Explore Books</button>
-      </main>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/books" element={<Books />} />
+        <Route path="/books/:id" element={<BookDetails />} />
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
     </div>
   );
 }
