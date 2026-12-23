@@ -9,7 +9,7 @@ import "./App.css";
 
 function Home() {
   return (
-    <div className="home-container">      
+    <div className="home-container">
       <Link to="/books">
         <button>Explore Books</button>
       </Link>

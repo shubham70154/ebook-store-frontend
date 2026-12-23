@@ -7,7 +7,9 @@ describe("getApiErrorMessage", () => {
   it("uses the API message before field-specific errors", () => {
     expect(
       getApiErrorMessage(
-        { response: { data: { message: "Invalid request", username: "Taken" } } },
+        {
+          response: { data: { message: "Invalid request", username: "Taken" } },
+        },
         fallback,
         ["username"],
       ),
