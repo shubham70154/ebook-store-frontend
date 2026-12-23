@@ -1,0 +1,51 @@
+.app {
+  min-height: 100vh;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.navbar h2 {
+  color: #2563eb;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 25px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #334155;
+  font-weight: 600;
+}
+
+.home-container {
+  text-align: center;
+  padding: 120px 20px;
+}
+
+.home-container h1 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.home-container p {
+  color: #64748b;
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.home-container button {
+  background-color: #2563eb;
+  color: white;
+  padding: 14px 30px;
+  border-radius: 6px;
+  font-size: 16px;
+}
