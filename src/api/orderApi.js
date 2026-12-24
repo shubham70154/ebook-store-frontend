@@ -6,7 +6,7 @@ export const createOrder = async (idempotencyKey) => {
     {},
     {
       headers: {
-        "Idempotency-Key": '',
+        "Idempotency-Key": idempotencyKey,
       },
     },
   );
