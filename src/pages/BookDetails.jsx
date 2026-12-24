@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getBookById } from "../api/bookApi";
+import AddToCartButton from "../components/AddToCartButton";
 import { LoadingMessage } from "../components/StatusMessage";
 
 function BookDetails() {
@@ -90,6 +91,8 @@ function BookDetails() {
             <strong>Status:</strong>{" "}
             {book.availableQuantity > 0 ? "In Stock" : "Out of Stock"}
           </p>
+
+          <AddToCartButton book={book} />
         </div>
       </div>
     </div>

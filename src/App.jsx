@@ -4,6 +4,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Books from "./pages/Books";
 import BookDetails from "./pages/BookDetails";
+import Cart from "./pages/Cart";
 
 import "./App.css";
 
@@ -26,6 +27,7 @@ function App() {
         <nav>
           <Link to="/">Home</Link>
           <Link to="/books">Books</Link>
+          <Link to="/cart">Cart</Link>
           <Link to="/login">Login</Link>
           <Link to="/register">Register</Link>
         </nav>
@@ -33,6 +35,7 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/cart" element={<Cart />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/books" element={<Books />} />
