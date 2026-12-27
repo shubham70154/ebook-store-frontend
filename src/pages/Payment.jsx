@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom";
 
 import { getOrderById } from "../api/orderApi";
 import { processPayment } from "../api/paymentApi";
+import { getApiErrorMessage } from "../utils/apiErrors";
+import { ErrorMessage, LoadingMessage } from "../components/StatusMessage";
 
 function Payment() {
   const { orderId } = useParams();
@@ -10,46 +12,49 @@ function Payment() {
   const [order, setOrder] = useState(null);
   const [payment, setPayment] = useState(null);
 
+  const [paymentMethod, setPaymentMethod] = useState("CREDIT_CARD");
+
   const [loading, setLoading] = useState(true);
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    const loadOrder = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const data = await getOrderById(orderId);
+        setOrder(data);
+      } catch (error) {
+        setError(getApiErrorMessage(error, "Unable to load order details."));
+      } finally {
+        setLoading(false);
+      }
+    };
+
     loadOrder();
   }, [orderId]);
 
-  const loadOrder = async () => {
-    try {
-      setLoading(true);
-      setError("");
-
-      const data = await getOrderById(orderId);
-      setOrder(data);
-    } catch (error) {
-      setError(
-        error.response?.data?.message || "Unable to load order details.",
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handlePayment = async (simulateFailure) => {
+  const handlePayment = async () => {
     try {
       setProcessing(true);
       setError("");
 
-      const result = await processPayment(orderId, simulateFailure);
+      const result = await processPayment(orderId, paymentMethod);
 
       setPayment(result);
 
-      // Refresh order status after payment processing.
-      const updatedOrder = await getOrderById(orderId);
-      setOrder(updatedOrder);
+      setOrder((currentOrder) => ({
+        ...currentOrder,
+        status: result.status === "SUCCESS" ? "PAID" : currentOrder.status,
+      }));
     } catch (error) {
       setError(
-        error.response?.data?.message ||
+        getApiErrorMessage(
+          error,
           "Unable to process payment. Please try again.",
+        ),
       );
     } finally {
       setProcessing(false);
@@ -57,13 +62,13 @@ function Payment() {
   };
 
   if (loading) {
-    return <p className="status-message">Loading payment details...</p>;
+    return <LoadingMessage>Loading payment details...</LoadingMessage>;
   }
 
   if (error && !order) {
     return (
       <div className="payment-page">
-        <p className="error-message">{error}</p>
+        <ErrorMessage>{error}</ErrorMessage>
         <Link to="/books">Back to Books</Link>
       </div>
     );
@@ -73,20 +78,13 @@ function Payment() {
     return null;
   }
 
-  const paymentCompleted =
-    order.status === "PAID" || order.status === "PAYMENT_FAILED";
-
   const paymentSucceeded =
     payment?.status === "SUCCESS" || order.status === "PAID";
 
   return (
     <div className="payment-page">
       <div className="payment-card">
-        <h1>Dummy Payment</h1>
-
-        <p className="payment-subtitle">
-          Complete your order using our test payment options.
-        </p>
+        <h1>Complete Your Payment</h1>
 
         <div className="payment-order-info">
           <div>
@@ -107,30 +105,19 @@ function Payment() {
           </div>
         </div>
 
-        {error && <p className="error-message">{error}</p>}
+        <ErrorMessage>{error}</ErrorMessage>
 
-        {paymentCompleted ? (
-          <div
-            className={
-              paymentSucceeded
-                ? "payment-result payment-success"
-                : "payment-result payment-failure"
-            }
-          >
-            <h2>
-              {paymentSucceeded ? "Payment Successful!" : "Payment Failed"}
-            </h2>
+        {paymentSucceeded ? (
+          <div className="payment-result payment-success">
+            <h2>Payment Successful!</h2>
 
-            <p>
-              {paymentSucceeded
-                ? "Your order has been confirmed."
-                : "Your payment could not be completed. The reserved book quantities have been restored."}
-            </p>
+            <p>Your order has been confirmed.</p>
 
             {payment && (
               <>
                 <p>
-                  <strong>Payment ID:</strong> {payment.id}
+                  <strong>Payment Method:</strong>{" "}
+                  {payment.paymentMethod.replaceAll("_", " ")}
                 </p>
 
                 <p>
@@ -144,13 +131,14 @@ function Payment() {
               </>
             )}
 
-            <Link to="/books" className="payment-action-link">
-              Continue Shopping
+            <Link to="/orders" className="payment-action-link">
+              View My Orders
             </Link>
           </div>
         ) : order.status !== "PENDING_PAYMENT" ? (
           <div className="payment-result payment-failure">
             <h2>Payment Not Available</h2>
+
             <p>
               This order cannot be paid because its current status is{" "}
               {order.status}.
@@ -162,26 +150,44 @@ function Payment() {
           </div>
         ) : (
           <>
-            <div className="dummy-payment-notice">
-              This is a test payment page. No real money will be charged.
+            <h3>Select Payment Method</h3>
+
+            <div className="payment-method-options">
+              <label className="payment-method-option">
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value="CREDIT_CARD"
+                  checked={paymentMethod === "CREDIT_CARD"}
+                  onChange={(e) => setPaymentMethod(e.target.value)}
+                  disabled={processing}
+                />
+
+                <span>Credit Card</span>
+              </label>
+
+              <label className="payment-method-option">
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value="DEBIT_CARD"
+                  checked={paymentMethod === "DEBIT_CARD"}
+                  onChange={(e) => setPaymentMethod(e.target.value)}
+                  disabled={processing}
+                />
+
+                <span>Debit Card</span>
+              </label>
             </div>
 
             <button
               className="pay-now-button"
-              onClick={() => handlePayment(false)}
+              onClick={handlePayment}
               disabled={processing}
             >
               {processing
                 ? "Processing..."
                 : `Pay Now ₹${Number(order.totalAmount).toFixed(2)}`}
-            </button>
-
-            <button
-              className="simulate-failure-button"
-              onClick={() => handlePayment(true)}
-              disabled={processing}
-            >
-              {processing ? "Processing..." : "Simulate Payment Failure"}
             </button>
           </>
         )}
