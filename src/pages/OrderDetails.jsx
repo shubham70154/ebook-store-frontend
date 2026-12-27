@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getOrderById } from "../api/orderApi";
+import { getApiErrorMessage } from "../utils/apiErrors";
+import { ErrorMessage, LoadingMessage } from "../components/StatusMessage";
 
 function OrderDetails() {
   const { orderId } = useParams();
@@ -10,24 +12,22 @@ function OrderDetails() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    const loadOrder = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const data = await getOrderById(orderId);
+        setOrder(data);
+      } catch (error) {
+        setError(getApiErrorMessage(error, "Unable to load order details."));
+      } finally {
+        setLoading(false);
+      }
+    };
+
     loadOrder();
   }, [orderId]);
-
-  const loadOrder = async () => {
-    try {
-      setLoading(true);
-      setError("");
-
-      const data = await getOrderById(orderId);
-      setOrder(data);
-    } catch (error) {
-      setError(
-        error.response?.data?.message || "Unable to load order details.",
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const formatDate = (date) => {
     if (!date) return "-";
@@ -36,13 +36,13 @@ function OrderDetails() {
   };
 
   if (loading) {
-    return <p className="status-message">Loading order details...</p>;
+    return <LoadingMessage>Loading order details...</LoadingMessage>;
   }
 
   if (error || !order) {
     return (
       <div className="order-details-page">
-        <p className="error-message">{error || "Order not found."}</p>
+        <ErrorMessage>{error || "Order not found."}</ErrorMessage>
 
         <Link to="/orders">Back to My Orders</Link>
       </div>
@@ -111,14 +111,7 @@ function OrderDetails() {
           <div className="summary-row order-total">
             <span>Total Amount</span>
             <strong>₹{Number(order.totalAmount).toFixed(2)}</strong>
-          </div>
-
-          {order.reservationExpiresAt && (
-            <div className="summary-row">
-              <span>Reservation Expires</span>
-              <strong>{formatDate(order.reservationExpiresAt)}</strong>
-            </div>
-          )}
+          </div>          
 
           {order.status === "PENDING_PAYMENT" && (
             <Link to={`/payment/${order.id}`} className="pay-order-button">
