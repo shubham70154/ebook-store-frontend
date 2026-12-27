@@ -177,7 +177,7 @@ function Cart() {
                   </div>
 
                   <div className="cart-line-total">
-                    <strong>₹{Number(item.lineTotal).toFixed(2)}</strong>
+                    <strong>₹{Number(item.itemTotal).toFixed(2)}</strong>
                   </div>
                 </div>
               ))}

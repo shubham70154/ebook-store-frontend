@@ -19,7 +19,7 @@ const cart = {
       author: "An author",
       quantity: 1,
       unitPrice: 10,
-      lineTotal: 10,
+      itemTotal: 10,
       available: true,
     },
   ],
